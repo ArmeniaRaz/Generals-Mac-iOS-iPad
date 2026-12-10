@@ -1,8 +1,14 @@
 name: iOS Build
-on: [workflow_dispatch]
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - run: xcodebuild -list || ls -la
+      - run: |
+          pwd
+          ls -la ios
+          brew install xcodegen
+          cd ios
+          xcodegen generate
+          xcodebuild -list
