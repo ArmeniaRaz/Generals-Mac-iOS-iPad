@@ -6,9 +6,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          pwd
-          ls -la ios
           brew install xcodegen
           cd ios
           xcodegen generate
-          xcodebuild -list
+          xcodebuild -list -project GeneralsXZH.xcodeproj
+          xcodebuild -project GeneralsXZH.xcodeproj -scheme GeneralsXZH -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
